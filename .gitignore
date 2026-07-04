@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environment variables and secrets (except the .env.example template)
+secret/*
+!secret/.env.example
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/

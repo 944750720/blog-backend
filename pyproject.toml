@@ -12,6 +12,8 @@ dependencies = [
     "boto3>=1.43.39",
     "celery>=5.6.3",
     "fastapi[standard]>=0.139.0",
+    "greenlet>=3.5.3",
+    "itsdangerous>=2.2.0",
     "langfuse>=4.13.0",
     "loguru>=0.7.3",
     "openai>=2.44.0",
@@ -19,13 +21,33 @@ dependencies = [
     "psycopg2-binary>=2.9.12",
     "pydantic-settings>=2.14.2",
     "redis>=8.0.1",
+    "sqlalchemy>=2.0.51",
     "sqlmodel>=0.0.39",
     "stripe>=15.3.0",
 ]
 
 [dependency-groups]
 dev = [
+    "pyright>=1.1.411",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
     "ruff>=0.15.20",
 ]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+pythonVersion = "3.13"
+include = ["app", "tests"]
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
