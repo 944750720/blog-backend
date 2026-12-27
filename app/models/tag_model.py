@@ -1,20 +1,11 @@
-from datetime import datetime
+from sqlmodel import Field
 
-from sqlalchemy import Column, DateTime, func
-from sqlmodel import Field, SQLModel
+from app.models.mixins import TimestampMixin
 
 
-class Tag(SQLModel, table=True):
+class Tag(TimestampMixin, table=True):
     __tablename__: str = "tags"
 
     tag_id: int | None = Field(default=None, primary_key=True)
     title: str
     slug: str = Field(unique=True, index=True)
-    created_at: datetime | None = Field(
-        default=None,
-        sa_column=Column(DateTime(timezone=True), server_default=func.now(), nullable=False),
-    )
-    updated_at: datetime | None = Field(
-        default=None,
-        sa_column=Column(DateTime(timezone=True), onupdate=func.now()),
-    )

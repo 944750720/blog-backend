@@ -1,10 +1,9 @@
-from datetime import datetime
+from sqlmodel import Field
 
-from sqlalchemy import Column, DateTime, func
-from sqlmodel import Field, SQLModel
+from app.models.mixins import TimestampMixin
 
 
-class Seo(SQLModel, table=True):
+class Seo(TimestampMixin, table=True):
     __tablename__: str = "seo"
 
     seo_id: int | None = Field(default=None, primary_key=True)
@@ -12,11 +11,3 @@ class Seo(SQLModel, table=True):
     title: str
     description: str
     keywords: str
-    created_at: datetime | None = Field(
-        default=None,
-        sa_column=Column(DateTime(timezone=True), server_default=func.now(), nullable=False),
-    )
-    updated_at: datetime | None = Field(
-        default=None,
-        sa_column=Column(DateTime(timezone=True), onupdate=func.now()),
-    )
